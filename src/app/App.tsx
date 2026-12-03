@@ -1650,15 +1650,13 @@ function HeroSection({ onReadMore, onOpenPdfPreview, onOpenProject }: { onReadMo
                     {/* Shipped Systems Counter: one line at every width; sits beside the role line on large screens */}
                     <div className="flex items-center sm:items-start lg:items-center justify-center sm:justify-start gap-2 font-bold tracking-wider text-[#DB3E8C]">
                       <div className="text-[#19244E] flex flex-row items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm leading-none">
-                        <span>5+ YRS INDUSTRIAL EXP</span>
+                        <span>5+ YRS EXPERIENCE</span>
                       </div>
                     </div>
 
                     {/* Role line: one line instead of the four-row spec table */}
                     <div className="flex items-center justify-center sm:justify-start text-[13px] sm:text-[15px] leading-none tracking-wide whitespace-nowrap text-[#19244E]/85 pt-2 border-t border-[#19244E]/12 mx-auto sm:mx-0 lg:pt-0 lg:border-t-0">
                       <span className="hidden lg:inline text-[#DB3E8C] mx-1.5">·</span>
-                      <span className="font-bold text-[#19244E]">Product Designer</span>
-                      <span className="text-[#DB3E8C] mx-1.5">·</span>
                       <span>Jakarta, ID</span>
                       <span className="text-[#DB3E8C] mx-1.5">·</span>
                       <span className="inline-flex items-center gap-1.5 font-bold text-[#19244E] leading-none">
@@ -1709,13 +1707,13 @@ function HeroSection({ onReadMore, onOpenPdfPreview, onOpenProject }: { onReadMo
                           className="font-display font-medium text-[#0F172A] tracking-tight"
                           style={{ fontSize: "clamp(2rem, 3.1vw, 3.6rem)", lineHeight: 1.08 }}
                         >
-                          I design end-to-end <span className="text-[#DB3E8C]">B2B platforms</span> across fintech, e-commerce, and enterprise systems.
+                          Product designer who untangles <span className="text-[#DB3E8C]">complex systems</span> into screens people can follow.
                         </h1>
                         <p
                           className="font-sans text-[#2E3A5C] mt-4 max-w-[600px]"
                           style={{ fontSize: "clamp(1rem, 1.2vw, 1.15rem)", lineHeight: 1.6 }}
                         >
-                          I turn business rules and compliance constraints into flows people can follow and specs developers can build from.
+                          B2B platforms across fintech, e-commerce, and enterprise.
                         </p>
                         <div className="h-5" />
                         <HeroActions onOpenPdfPreview={onOpenPdfPreview} onReadMore={onReadMore} center />
@@ -1759,13 +1757,13 @@ function HeroSection({ onReadMore, onOpenPdfPreview, onOpenProject }: { onReadMo
                           className="font-display font-medium text-[#0F172A] tracking-tight"
                           style={{ fontSize: "clamp(2.1rem, 4.7vw, 5.2rem)", lineHeight: 1.04 }}
                         >
-                          I design end-to-end <span className="text-[#DB3E8C]">B2B platforms</span> across fintech, e-commerce, and enterprise systems.
+                          Product designer who untangles <span className="text-[#DB3E8C]">complex systems</span> into screens people can follow.
                         </h1>
                         <p
                           className="font-sans text-[#2E3A5C] mt-5 sm:mt-6 max-w-3xl mx-auto sm:mx-0"
                           style={{ fontSize: "clamp(1rem, 1.35vw, 1.2rem)", lineHeight: 1.6 }}
                         >
-                          I turn business rules and compliance constraints into flows people can follow and specs developers can build from.
+                          B2B platforms across fintech, e-commerce, and enterprise.
                         </p>
 
                         <div className="h-5" />
