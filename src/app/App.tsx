@@ -116,12 +116,12 @@ export function getGeneralWhatsAppLink() {
 // ─── Data ─────────────────────────────────────────────────────────────────────
 const FEATURED = [
   {
-    num: "01", shortTitle: "White Label Backoffice", name: "One Base, Many Partners: Reusable White Label Backoffice", client: "Multiple Enterprise Partnerships",
+    num: "01", shortTitle: "White Label Backoffice", name: "One Base, Many Partners: Reusable White Label Backoffice", client: "Enterprise partners",
     location: "Regional", year: "2024 to present", tags: ["White Label Engine", "Shared Foundation", "Data Analytics"],
     role: "Sole Product Designer",
     headline: "A backoffice where partners monitor sales, manage customers, and review insurance claims. I designed the base once, then spent my design time only where partners genuinely differed.",
     confidentialNote: "Client names, logos, and data have been sanitized to respect NDAs. Screens reflect the real design process, not real production data.",
-    metrics: [{ val: "2 Track", sub: "Delivery Model" }, { val: "1 Base", sub: "Multi-Partner System" }, { val: "Few days", sub: "Est. pitch turnaround" }],
+    metrics: [{ val: "10 built, 6 live", sub: "Partner portals" }],
     projectId: "backoffice",
     thumb: backofficePortalThumb,
     screens: [
@@ -803,6 +803,30 @@ const REVEAL_DURATION = 0.7
 const HERO_SPRING = { type: "tween" as const, ease: [0.16, 1, 0.3, 1] as const, duration: 0.7 }
 
 // ─── Hero Section ─────────────────────────────────────────────────────────────
+// Experience, location and availability, shown above the hero headline
+function HeroMetaRow() {
+  return (
+    <div className="flex flex-col items-center sm:items-start lg:flex-row lg:items-center lg:justify-center lg:gap-x-0 gap-3 font-mono text-xs text-[#19244E] text-center sm:text-left">
+      {/* Shipped Systems Counter: one line at every width; sits beside the role line on large screens */}
+      <div className="flex items-center sm:items-start lg:items-center justify-center sm:justify-start gap-2 font-bold tracking-wider text-[#DB3E8C]">
+        <div className="text-[#19244E] flex flex-row items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm leading-none">
+          <span>5+ YRS EXPERIENCE</span>
+        </div>
+      </div>
+
+      {/* Role line: one line instead of the four-row spec table */}
+      <div className="flex items-center justify-center sm:justify-start text-[13px] sm:text-[15px] leading-none tracking-wide whitespace-nowrap text-[#19244E]/85 pt-2 border-t border-[#19244E]/12 mx-auto sm:mx-0 lg:pt-0 lg:border-t-0">
+        <span className="hidden lg:inline text-[#DB3E8C] mx-1.5">·</span>
+        <span>Jakarta, ID</span>
+        <span className="text-[#DB3E8C] mx-1.5">·</span>
+        <span className="inline-flex items-center gap-1.5 font-bold text-[#19244E] leading-none">
+          Open to team roles
+        </span>
+      </div>
+    </div>
+  )
+}
+
 // ─── HERO WORK FIELD ─────────────────────────────────────────────────────────
 // The site's one signature interaction (desktop only). Project thumbnails float around the hero
 // content with 2.5D cursor parallax, curated and calm. Every thumbnail has a fixed, upright anchor in
@@ -824,18 +848,18 @@ const PARALLAX = {
   MAX_OFFSET: 45,    // px a card may move away from its anchor
   LERP: 0.04,        // how quickly a card follows the cursor
   IDLE_MIN: 5,       // px, smallest idle float
-  IDLE_MAX: 12,      // px, largest idle float
+  IDLE_MAX: 8,       // px, largest idle float
   TEXT_GAP: 24,      // px kept between a card and the headline, on top of all motion
   CARD_GAP: 22,      // px of white space kept between any two cards, on top of all motion
-  CARD_BASE: 320,    // px, width of the card element before scaling (cards are 3:2 landscape)
+  CARD_BASE: 400,    // px, width of the card element before scaling (cards are 3:2 landscape); kept above the largest card so cards never scale up
 }
 
 // Three depth tiers: card width range in px, opacity, and how strongly the card follows the cursor.
 const DEPTH_TIERS = {
   0: { minW: 38, maxW: 52, opacity: 0.32, depth: 0.01 },    // backdrop (catalog thumbnails)
-  1: { minW: 100, maxW: 112, opacity: 0.6, depth: 0.015 },  // far
-  2: { minW: 200, maxW: 214, opacity: 0.92, depth: 0.035 }, // middle
-  3: { minW: 232, maxW: 248, opacity: 1, depth: 0.05 },     // near
+  1: { minW: 150, maxW: 162, opacity: 0.9, depth: 0.015 },  // far
+  2: { minW: 262, maxW: 276, opacity: 0.92, depth: 0.025 }, // middle
+  3: { minW: 292, maxW: 308, opacity: 1, depth: 0.032 },    // near
 } as const
 
 // Each item gives its card height as a share of its width: 2/3 for the landscape case study
@@ -845,13 +869,17 @@ const DEPTH_TIERS = {
 // (negative = left side). y: -1..1, the share of the half height (negative = above the middle).
 type HeroFieldItem = { key: string; name: string; sub: string; src: string; aspect: number; backdrop?: boolean; slot?: { x: number; y: number }; onOpen?: () => void }
 
-// The case studies shown in the hero, and where each one sits: two on each side, one high and
-// one low, so the hero keeps plenty of white space. Only cases listed here appear in the hero.
+// The case studies shown in the hero, and where each one sits: three on each side in a zigzag,
+// a large card high and low near the outer edge, and a smaller one in the middle, set in toward the
+// headline. Every card has a fixed slot, so the layout is the same in every browser and only scales
+// with the window. Only cases listed here appear in the hero.
 const HERO_CASE_SLOTS: Record<string, { x: number; y: number }> = {
-  backoffice: { x: -0.42, y: -0.46 },
-  election: { x: -0.5, y: 0.38 },
-  tng: { x: 0.44, y: -0.48 },
-  anlene: { x: 0.52, y: 0.36 },
+  backoffice: { x: -0.42, y: -0.6 },
+  election: { x: -0.5, y: 0.55 },
+  tng: { x: 0.44, y: -0.62 },
+  anlene: { x: 0.52, y: 0.52 },
+  myarchery: { x: -0.18, y: -0.02 },
+  bijakwang: { x: 0.2, y: 0.04 },
 }
 
 function HeroWorkField({ items, children, className = "" }: { items: HeroFieldItem[]; children: ReactNode; className?: string }) {
@@ -909,8 +937,9 @@ function HeroWorkField({ items, children, className = "" }: { items: HeroFieldIt
     const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646 }
 
     // Everything scales with the canvas width: cards, motion range, and spacing. A 1280 px canvas is
-    // full size; narrower canvases scale down (to 55% at most), so the layout fits small windows too.
-    const fitFor = (w: number, h: number = w) => Math.max(0.55, Math.min(1, Math.max(w, h) / 1280))
+    // full size; narrower canvases scale down (to 55% at most), so the layout fits small windows too,
+    // and wider ones scale up a little (to 120%), so cards do not look lost on large screens.
+    const fitFor = (w: number, h: number = w) => Math.max(0.55, Math.min(1.2, Math.max(w, h) / 1280))
     // How much of the full spacing the current layout uses (1 = full). Lowered when space is tight.
     const layout = { level: 1, fit: 1 }
     const textCenter = { x: 0, y: 0 }
@@ -998,7 +1027,7 @@ function HeroWorkField({ items, children, className = "" }: { items: HeroFieldIt
           // so the most important cases are the last to be left out on small screens.
           const fullWidth = widths[i]
           const floor = withImages[i].backdrop ? fullWidth : DEPTH_TIERS[1].minW * fit * 0.8
-          for (const shrink of withImages[i].backdrop ? [1] : [1, 0.85, 0.72, 0.6, 0.5]) {
+          for (const shrink of withImages[i].backdrop ? [1] : [1, 0.95, 0.9, 0.85, 0.8, 0.72, 0.6, 0.5]) {
             if (spot) break
             widths[i] = Math.max(floor, fullWidth * shrink)
             // A case with a fixed slot starts exactly there and, if needed, moves outward in a fixed
@@ -1021,10 +1050,13 @@ function HeroWorkField({ items, children, className = "" }: { items: HeroFieldIt
                 }
               }
             }
-            // Backdrop cards look anywhere on the canvas for space left between the cases.
+            // Backdrop cards stay near their own home angle, evenly spaced around the hero, so they spread
+            // out instead of clustering in one corner. A card with no room near home is left out.
             if (withImages[i].backdrop) {
-              for (let attempt = 0; attempt < 500 && !spot; attempt++) {
-                const x = (rand() - 0.5) * W0, y = (rand() - 0.5) * H0
+              for (let attempt = 0; attempt < 300 && !spot; attempt++) {
+                const angle = home + (rand() - 0.5) * step * Math.min(1, 0.3 + attempt / 150)
+                const rx = (0.3 + rand() * 0.18) * W0, ry = (0.3 + rand() * 0.18) * H0
+                const x = textZone.cx + Math.cos(angle) * rx, y = textZone.cy + Math.sin(angle) * ry
                 if (allowed(x, y, i, placed, spacing)) spot = { x, y }
               }
             }
@@ -1067,6 +1099,10 @@ function HeroWorkField({ items, children, className = "" }: { items: HeroFieldIt
       }
       // Draw every card at the size it had in the chosen round, so positions and sizes always match.
       chosenWidths.forEach((w, i) => { widths[i] = w })
+      // A single backdrop card on its own looks stray rather than like a backdrop, so show none unless at least two fit.
+      if (result.placed.filter((p) => withImages[p.i].backdrop).length < 2) {
+        result = { ...result, placed: result.placed.filter((p) => !withImages[p.i].backdrop) }
+      }
       layout.level = spacingUsed
       layout.fit = fit
       textCenter.x = textZone.cx
@@ -1645,36 +1681,14 @@ function HeroSection({ onReadMore, onOpenPdfPreview, onOpenProject }: { onReadMo
               <div className="w-full mt-0 lg:-mt-2 mb-auto flex flex-col bg-transparent">
                 {/* Info and profile row: info on the left, profile on the right in line style, no card */}
                 <div className="relative z-20 w-full mt-8 sm:mt-12 lg:mt-16 flex flex-col gap-6 lg:gap-8">
-                  <div className="flex flex-col gap-6">
-                  <div className="flex flex-col items-center sm:items-start lg:flex-row lg:items-center lg:justify-center lg:gap-x-0 gap-3 font-mono text-xs text-[#19244E] text-center sm:text-left">
-                    {/* Shipped Systems Counter: one line at every width; sits beside the role line on large screens */}
-                    <div className="flex items-center sm:items-start lg:items-center justify-center sm:justify-start gap-2 font-bold tracking-wider text-[#DB3E8C]">
-                      <div className="text-[#19244E] flex flex-row items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm leading-none">
-                        <span>5+ YRS EXPERIENCE</span>
-                      </div>
-                    </div>
-
-                    {/* Role line: one line instead of the four-row spec table */}
-                    <div className="flex items-center justify-center sm:justify-start text-[13px] sm:text-[15px] leading-none tracking-wide whitespace-nowrap text-[#19244E]/85 pt-2 border-t border-[#19244E]/12 mx-auto sm:mx-0 lg:pt-0 lg:border-t-0">
-                      <span className="hidden lg:inline text-[#DB3E8C] mx-1.5">·</span>
-                      <span>Jakarta, ID</span>
-                      <span className="text-[#DB3E8C] mx-1.5">·</span>
-                      <span className="inline-flex items-center gap-1.5 font-bold text-[#19244E] leading-none">
-                        Open to team roles
-                      </span>
-                    </div>
-                  </div>
-
-                  </div>
+                  {/* On desktop the info row sits inside the centered hero group instead, so the header reads as one block */}
+                  {!isDesktop && <HeroMetaRow />}
 
                   {isDesktop && (
                     <HeroWorkField
                       items={[
+                        // Case studies only: catalog thumbnails as a backdrop made the layout differ from one window size to the next.
                         ...FEATURED.filter((c) => HERO_CASE_SLOTS[c.projectId]).map((c) => ({ key: c.projectId, name: c.shortTitle, sub: c.client, src: c.thumb, aspect: 2 / 3, slot: HERO_CASE_SLOTS[c.projectId], onOpen: () => onOpenProject(c.projectId) })),
-                        // A handful of catalog thumbnails as a quiet backdrop (the newest ones), not the whole catalog.
-                        ...PROJECTS.filter((p) => PROJECT_PREVIEWS[p.id] && !/\.(mp4|webm)$/.test(PROJECT_PREVIEWS[p.id])).slice(0, 4).map((p) => ({
-                          key: `catalog-${p.id}`, name: p.name, sub: p.client, src: PROJECT_PREVIEWS[p.id], aspect: 4 / 3, backdrop: true,
-                        })),
                       ]}
                       className="-mx-16 h-[calc(100vh-180px)] min-h-[580px] max-h-[920px] -mt-4"
                     >
@@ -1682,8 +1696,13 @@ function HeroSection({ onReadMore, onOpenPdfPreview, onOpenProject }: { onReadMo
                         initial={{ opacity: 0, y: REVEAL_Y }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: REVEAL_DURATION, delay: 0.15, ease: REVEAL_EASE }}
-                        className="flex flex-col items-center text-center max-w-[640px] 2xl:max-w-[820px]"
+                        // Width follows the window, like the headline's font size, so the headline always breaks into
+                        // the same three lines and the cards keep the same share of space at every width
+                        className="flex flex-col items-center text-center max-w-[45vw]"
                       >
+                        <div className="mb-8">
+                          <HeroMetaRow />
+                        </div>
                         <div className="relative mb-4">
                           <div className="w-20 h-20 xl:w-24 xl:h-24 rounded-full overflow-hidden border border-[#19244E]/10">
                             <ImageWithFallback
@@ -2092,7 +2111,7 @@ function StackedFanOutDeck({ screens }: { screens: { src: string; label: string;
                 }, 120)
               }}
               onClick={(e) => handleCardClick(idx, e)}
-              className={`absolute aspect-[16/10] w-[92%] max-h-[94%] rounded-2xl overflow-hidden border ${
+              className={`absolute aspect-[16/10] w-[92%] max-h-[94%] lg:max-w-[max(420px,calc((100svh_-_440px)*1.6))] rounded-2xl overflow-hidden border ${
                 isTop ? "border-white/30 shadow-[0_25px_60px_rgba(0,0,0,0.65)]" : "border-white/20 shadow-2xl"
               } bg-[#141b36] cursor-grab transition-shadow duration-200`}
               style={{
@@ -2386,9 +2405,9 @@ function FeaturedWorkSection({
                 </span>
               </div>
               {project.metrics.map((m) => (
-                <div key={m.sub} className="flex items-baseline justify-between border-b border-white/5 pb-1.5">
+                <div key={m.sub} className="flex items-baseline justify-between gap-4 border-b border-white/5 pb-1.5">
                   <span className="font-sans text-xs font-semibold tracking-widest text-white/60 uppercase">{m.sub}</span>
-                  <span className="font-display font-semibold text-white text-base sm:text-lg" style={{ color: C }}>
+                  <span className="font-display font-semibold text-white text-base sm:text-lg text-right whitespace-nowrap" style={{ color: C }}>
                     {m.val}
                   </span>
                 </div>
@@ -2403,15 +2422,6 @@ function FeaturedWorkSection({
                 <span>Open Case Study</span>
                 <ArrowUpRight size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </button>
-              <a
-                href={getWhatsAppLink(project.name)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white font-semibold tracking-wider text-xs uppercase transition-all cursor-pointer text-center shadow-sm"
-              >
-                <MessageSquare size={14} />
-                <span>Ask about this project ↗</span>
-              </a>
             </div>
           </div>
     </>
@@ -2428,8 +2438,9 @@ function FeaturedWorkSection({
   }
 
   return (
-    <section id="work" className="relative z-20 overflow-hidden bg-[#0F1735]">
-      <div className="w-full h-full bg-[#0F1735]">
+    <section id="work" className="relative z-20 overflow-hidden bg-[#0F1735] lg:min-h-[100svh] lg:flex lg:flex-col">
+      {/* Desktop: the dark section always fills the viewport, so no white from the next section peeks in below */}
+      <div className="w-full h-full bg-[#0F1735] lg:flex-1 lg:flex lg:flex-col">
 
         {/* Section intro: fades up each time the section scrolls into view, like Process */}
         <motion.div
@@ -2457,10 +2468,10 @@ function FeaturedWorkSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, margin: "-60px" }}
           transition={{ duration: REVEAL_DURATION, delay: 0.15, ease: REVEAL_EASE }}
-          className="px-4 sm:px-8 lg:px-16"
+          className="px-4 sm:px-8 lg:px-16 lg:flex-1 lg:flex lg:flex-col lg:justify-center"
         >
           {/* Desktop Showcase */}
-          <div className="hidden lg:grid lg:grid-cols-[300px_1fr_320px] gap-8 py-10 min-h-[540px]">
+          <div className="hidden lg:grid lg:flex-1 lg:grid-cols-[300px_1fr_320px] gap-8 py-10 min-h-[540px]">
             {/* Left Column: Project Selector (Ultra-Compact Single-Line Project List) */}
             <div className="flex flex-col justify-center gap-y-2 sm:gap-y-2.5 py-2 pr-4 border-r border-white/10 overflow-hidden select-none">
               {FEATURED.map((project, i) => {
@@ -3982,7 +3993,7 @@ function AppContent() {
 
 
   const CASE_STUDY_SEQUENCE: CaseStudyMeta[] = [
-    { id: "backoffice", num: "01", name: "One Base, Many Partners: Reusable White Label Backoffice", client: "Multiple Enterprise Partnerships", thumb: backofficePortalThumb },
+    { id: "backoffice", num: "01", name: "One Base, Many Partners: Reusable White Label Backoffice", client: "Enterprise partners", thumb: backofficePortalThumb },
     { id: "tng", num: "02", name: "Seamless Micro Insurance & Government Subsidy Integration", client: "Touch 'n Go × GEGM", thumb: coverTng },
     { id: "election", num: "03", name: "38 Province Real Time Election Monitoring", client: "Indonesian Political Party", thumb: aseanThumb },
     { id: "anlene", num: "04", name: "Bone Density & Health Check Passport Redesign", client: "Fonterra × Anlene", thumb: anleneThumb },
