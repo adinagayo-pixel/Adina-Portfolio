@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, Fragment } from "react"
+import { trackEvent, trackPageview } from "@/app/lib/analytics"
 import { motion, useMotionValue, useSpring, AnimatePresence, useScroll, useTransform, useReducedMotion } from "motion/react"
 import type { MotionValue } from "motion/react"
 import type { ReactNode } from "react"
@@ -3885,6 +3886,12 @@ function AppContent() {
     window.addEventListener("popstate", handlePopState)
     return () => window.removeEventListener("popstate", handlePopState)
   }, [])
+
+  useEffect(() => trackPageview(currentView), [currentView])
+
+  useEffect(() => {
+    if (isPdfModalOpen) trackEvent("resume_opened", { view: viewRef.current })
+  }, [isPdfModalOpen])
 
   const handleOpenAbout = () => {
     setCurrentView("about")
