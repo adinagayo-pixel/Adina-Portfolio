@@ -3670,10 +3670,13 @@ function ContactSection({ onOpenPdfPreview }: { onOpenPdfPreview?: () => void })
 function Footer() {
   return (
     <footer
-      className="px-8 lg:px-16 py-6 sm:py-8 flex items-center justify-center"
+      className="px-8 lg:px-16 py-6 sm:py-8 flex flex-col items-center justify-center gap-2 text-center"
       style={{ backgroundColor: W, borderTop: `1px solid ${HAIR}` }}
     >
       <span className="font-sans text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#19244E]/60">© 2026 Adina Fayza Gayo</span>
+      <p className="font-sans text-xs leading-relaxed text-[#19244E]/70">
+        This site uses PostHog to count page views and record how pages are used, so I can improve it. No cookies.
+      </p>
     </footer>
   )
 }
