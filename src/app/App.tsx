@@ -61,6 +61,10 @@ import backofficePortalThumb from "@/imports/backoffice portal thumb.jpg"
 import backofficeSalesOverview from "@/imports/backoffice-sales-overview.png"
 import backofficeCustomerDetail from "@/imports/backoffice-customer-detail.png"
 import backofficeAiTopPicks from "@/imports/backoffice-ai-top-picks.png"
+import backofficeDetailTrackA from "@/imports/backoffice-detail-track-a.png"
+import backofficeDetailTrackB from "@/imports/backoffice-detail-track-b.png"
+import backofficeDashboardBefore from "@/imports/backoffice-dashboard-before.png"
+import backofficeDashboardAfter from "@/imports/backoffice-dashboard-after.png"
 import myArcheryPerpaniThumb from "@/imports/myarchery thumb.jpg"
 import myArcheryOrganizer from "@/imports/myarchery-organizer.png"
 import myArcheryUserTraining from "@/imports/myarchery-user-training.jpg"
@@ -2752,6 +2756,7 @@ const PHASES = [
     title: "Research & Alignment",
     category: "Discovery",
     desc: "Understanding the problem comes before designing the solution. I work closely with PMs to clarify requirements, explore existing products hands-on, review API and product documentation, and learn from established platforms. I also involve backend engineers early to understand data logic and technical edge cases before moving into design.",
+    practice: "The claim detail page was worked out with the client's team and our backend engineers first, because the data differed from the existing system.",
     tools: ["Stakeholder Q&A", "Desk Research", "App Walkthroughs", "Backend Alignment", "User Flows & Sitemaps"],
     footerMeta: "PMs consulted · Apps benchmarked hands-on",
     Icon: Users,
@@ -2761,6 +2766,7 @@ const PHASES = [
     title: "Exploration & Ideation",
     category: "Explore",
     desc: "Before settling on a direction, I explore different possibilities. I look at how established products solve similar problems, collect useful design references, and use AI tools like Stitch, Claude, and Gemini to experiment with ideas quickly. Once I find a promising direction, I bring it into Figma and refine it further.",
+    practice: "When the review logic got complex, I benchmarked patterns and sketched low-fidelity options in Stitch before moving to Figma.",
     tools: ["Pattern Benchmarking", "Reference Boards", "AI Ideation", "Concept Directions"],
     footerMeta: "Claude, Gemini & Stitch AI in the loop",
     Icon: Zap,
@@ -2770,6 +2776,7 @@ const PHASES = [
     title: "Platform-first Design",
     category: "Design",
     desc: "I start with the platform that matters most to the experience, whether mobile or web. I work through the main flows and edge cases in Figma, then expand into responsive layouts where the experience genuinely needs it. I also collaborate with graphic designers on custom visuals and build code-based prototypes when a more realistic interaction is needed.",
+    practice: "The claim review page puts details on the left and keeps review actions always visible on the right, with every claim status designed in Figma.",
     tools: ["Design Systems", "Figma Variables & Components", "Edge-case States", "Code Prototypes"],
     footerMeta: "Mobile or web first, responsive where it matters",
     Icon: Layers,
@@ -2779,6 +2786,7 @@ const PHASES = [
     title: "Handoff & Quality Assurance",
     category: "Handoff",
     desc: "I keep design files organized so the team can easily follow how a product evolves. Each portal has a Masterflow, Changelog, and Archive. Whenever a revision happens, I document the before-and-after screens and link them to Jira tickets. This helps developers and QA understand what changed, track decisions, and make sure the implemented experience stays aligned with the design.",
+    practice: "Every change is a numbered before-and-after frame linked to its Jira ticket, so developers rarely come back with questions.",
     tools: ["Masterflow & Archive", "Jira Changelog Sync", "Numbered Notes", "Design QA", "Live App Auditing"],
     footerMeta: "Every revision numbered & Jira-linked",
     Icon: CheckCircle,
@@ -2852,16 +2860,168 @@ function revealWords(text: string, keyPrefix: string, render?: (word: string) =>
   return text.split(" ").map((word, i) => ({ key: `${keyPrefix}-${i}`, node: render ? render(word) : word }))
 }
 
-function WorkflowSection() {
+// One Backoffice visual per phase, same order as PHASES
+const PHASE_VISUALS: { src: string; before?: string; caption: string; alt: string }[] = [
+  {
+    src: backofficePortalThumb,
+    alt: "White Label Backoffice portal, reporting dashboard",
+    caption: "The White Label Backoffice: one base, reused across many partner portals.",
+  },
+  {
+    src: backofficeDetailTrackA,
+    alt: "Standard claim detail screen with one column and tabs",
+    caption: "The starting point: the standard claim detail, one column with summary and documents on separate tabs.",
+  },
+  {
+    src: backofficeDetailTrackB,
+    alt: "New two-column claim review screen",
+    caption: "The new claim review: details on the left, review actions always visible on the right.",
+  },
+  {
+    before: backofficeDashboardBefore,
+    src: backofficeDashboardAfter,
+    alt: "Dashboard before and after a chart was added",
+    caption: "A before-and-after pair, the kind of frame I link to a Jira ticket. Recreated with dummy data.",
+  },
+]
+
+function PhaseVisual({ idx, fill = false }: { idx: number; fill?: boolean }) {
+  const v = PHASE_VISUALS[idx]
+  // In the pinned panel the image keeps its own ratio and shrinks to fit, so its frame never shows empty space
+  const imgClass = `block rounded-lg border border-[#19244E]/10 bg-white shadow-sm ${fill ? "max-h-[calc(100vh-19rem)] max-w-full w-auto h-auto" : "w-full h-auto"}`
+  const frame = (src: string, alt: string) => (
+    <div className={fill ? "min-h-0 flex justify-center" : ""}>
+      <img src={src} alt={alt} loading="lazy" className={imgClass} />
+    </div>
+  )
+  return (
+    <figure className={`flex flex-col gap-3 ${fill ? "h-full justify-center" : ""}`}>
+      {v.before ? (
+        <div className={`grid grid-cols-2 gap-3 items-start ${fill ? "min-h-0" : ""}`}>
+          {[
+            { label: "Before", src: v.before },
+            { label: "After", src: v.src },
+          ].map((img) => (
+            <div key={img.label} className={`flex flex-col gap-2 ${fill ? "min-h-0" : ""}`}>
+              <span className="font-mono text-[11px] font-bold tracking-widest uppercase text-[#DB3E8C]">{img.label}</span>
+              {frame(img.src, `${v.alt}: ${img.label.toLowerCase()}`)}
+            </div>
+          ))}
+        </div>
+      ) : (
+        frame(v.src, v.alt)
+      )}
+      <figcaption className="font-sans text-sm leading-relaxed text-[#2E3A5C]">{v.caption}</figcaption>
+    </figure>
+  )
+}
+
+function ProcessScrolly() {
+  const [active, setActive] = useState(0)
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([])
+  const reduceMotion = useReducedMotion()
+
+  // The step crossing the middle of the viewport is the active one
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.idx))
+        })
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    )
+    stepRefs.current.forEach((el) => el && io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      {/* Left: the steps */}
+      <div>
+        {PHASES.map((phase, idx) => (
+          <div
+            key={phase.num}
+            ref={(el) => { stepRefs.current[idx] = el }}
+            data-idx={idx}
+            className="py-10 first:pt-0 border-t border-[#19244E]/10 first:border-t-0 lg:border-t-0 lg:py-0 lg:min-h-[80vh] lg:flex lg:flex-col lg:justify-center"
+          >
+            <div className={`transition-opacity duration-500 ${active === idx ? "lg:opacity-100" : "lg:opacity-35"}`}>
+              <span className="inline-block font-mono text-[11px] font-bold tracking-widest text-[#DB3E8C] uppercase px-3 py-1 rounded-full bg-[#DB3E8C]/10 border border-[#DB3E8C]/25 mb-6">
+                {phase.num} {phase.category}
+              </span>
+              <h3 className="font-display font-bold text-[#19244E] text-2xl lg:text-[28px] mb-4 leading-tight">
+                {phase.title}
+              </h3>
+              <p className="text-[#2E3A5C] text-base leading-relaxed font-sans mb-6">{phase.desc}</p>
+
+              {/* In practice: the same step, shown in the Backoffice project */}
+              <div className="mb-6 border-l-2 border-[#DB3E8C] bg-[#DB3E8C]/[0.04] pl-4 pr-3 py-3 rounded-r-md">
+                <span className="block font-mono text-[11px] font-bold tracking-widest uppercase text-[#DB3E8C] mb-1.5">
+                  In practice · Backoffice
+                </span>
+                <p className="font-sans text-[15px] leading-relaxed text-[#19244E]">{phase.practice}</p>
+              </div>
+
+              <p className="font-sans text-sm leading-relaxed text-[#2E3A5C]">
+                <span className="font-mono text-[11px] font-bold tracking-widest uppercase text-[#DB3E8C] mr-2">Tools & Artifacts</span>
+                {phase.tools.join(" · ")}
+              </p>
+            </div>
+
+            {/* Below lg there is no sticky panel, so each step carries its own visual */}
+            <div className="lg:hidden mt-8">
+              <PhaseVisual idx={idx} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Right: the pinned visual */}
+      <div className="hidden lg:block">
+        <div className="sticky top-24 h-[calc(100vh-8rem)] flex flex-col py-4">
+          {/* Progress: one segment per step */}
+          <div className="flex items-center gap-2 mb-5" aria-hidden="true">
+            {PHASES.map((phase, idx) => (
+              <div key={phase.num} className="flex-1">
+                <div className={`h-1 rounded-full transition-colors duration-500 ${idx <= active ? "bg-[#DB3E8C]" : "bg-[#19244E]/10"}`} />
+                <span className={`block mt-2 font-mono text-[11px] font-bold tracking-widest transition-colors duration-500 ${idx === active ? "text-[#DB3E8C]" : "text-[#19244E]/35"}`}>
+                  {phase.num}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="relative flex-1 min-h-0 rounded-2xl bg-[#F5F6FA] border border-[#19244E]/10 p-5">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: reduceMotion ? 0 : -16 }}
+                transition={{ duration: 0.35, ease: REVEAL_EASE }}
+                className="h-full"
+              >
+                <PhaseVisual idx={active} fill />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function WorkflowSection({ onOpenProject }: { onOpenProject: (id: string) => void }) {
   const heroRef = useRef<HTMLDivElement>(null)
 
   return (
     <div
       id="process"
-      className="relative overflow-hidden bg-white"
+      className="relative overflow-clip bg-white"
     >
       {/* ── BLOCK 1: PROCESS (three phases) ── */}
-      <section className="relative overflow-hidden pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-24 lg:pb-28 px-6 sm:px-12 lg:px-20 z-20 bg-white" style={{ borderTop: `1px solid ${HAIR}` }}>
+      <section className="relative overflow-clip pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-24 lg:pb-28 px-6 sm:px-12 lg:px-20 z-20 bg-white" style={{ borderTop: `1px solid ${HAIR}` }}>
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Section headline, styled like the catalog's */}
@@ -2870,81 +3030,31 @@ function WorkflowSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-60px" }}
             transition={{ duration: REVEAL_DURATION, ease: REVEAL_EASE }}
-            className="font-display font-medium text-[#19244E] tracking-tight mb-12 sm:mb-16"
+            className="font-display font-medium text-[#19244E] tracking-tight mb-4"
             style={{ fontSize: "clamp(1.8rem, 3.5vw, 3rem)", lineHeight: 1.08, letterSpacing: "-0.02em" }}
           >
             From brief to <span className="text-[#DB3E8C]">developer handoff.</span>
           </motion.h2>
+          <p className="font-sans text-base sm:text-lg text-[#2E3A5C] max-w-2xl mb-12 sm:mb-16">
+            Each step below is followed through one project, the White Label Backoffice, so you can see how it plays out in real work.
+          </p>
 
-          {/* Four phases: one row of four on wide screens, a 2×2 grid on tablets and small laptops */}
+          {/* Four phases as a sticky scroll: text scrolls on the left, the Backoffice visual stays pinned on the right */}
           <div className="relative">
-            {/* Continuous Top Pipeline Track Line (Desktop) */}
-            <div className="hidden xl:block absolute top-[15px] left-0 right-0 h-px bg-[#19244E]/10 z-0" />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 md:grid-rows-[auto_auto_auto_auto] xl:grid-rows-[auto_auto] gap-y-10 md:gap-y-14 xl:gap-y-0 gap-x-10 xl:gap-x-12 relative z-10">
-              {PHASES.map((phase, idx) => {
-                // Vertical divider after each column: phases 01 and 03 on the 2×2 grid, every phase but the last on one row.
-                const divider = [
-                  idx % 2 === 0 ? "md:border-r md:pr-10" : "",
-                  idx < PHASES.length - 1 ? "xl:border-r xl:pr-12" : "xl:border-r-0 xl:pr-0",
-                ].join(" ")
-
-                return (
-                  <motion.div
-                    key={phase.num}
-                    initial={{ opacity: 0, y: REVEAL_Y }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: false, margin: "-40px" }}
-                    transition={{ duration: REVEAL_DURATION, delay: idx * 0.15, ease: REVEAL_EASE }}
-                    className={`flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 relative group md:border-[#19244E]/10 ${divider}`}
-                  >
-                    <div>
-                      {/* Top Node Header: Sleek Mono Label */}
-                      <div className="flex items-center mb-7 bg-white pr-4 w-fit relative z-10">
-                        <span className="font-mono text-[11px] font-bold tracking-widest text-[#DB3E8C] uppercase px-3 py-1 rounded-full bg-[#DB3E8C]/10 border border-[#DB3E8C]/25">
-                          {phase.num} {phase.category}
-                        </span>
-                      </div>
-
-                      {/* Step Title: Large Bold Heading */}
-                      <h3 className="font-display font-bold text-[#19244E] text-xl sm:text-2xl lg:text-[26px] mb-4 leading-tight group-hover:text-[#DB3E8C] transition-colors duration-200">
-                        {phase.title}
-                      </h3>
-
-                      {/* Process Description */}
-                      <p className="text-[#2E3A5C] text-base leading-relaxed font-sans mb-8">
-                        {phase.desc}
-                      </p>
-                    </div>
-
-                    {/* Bottom Artifacts Section (Plain Text) */}
-                    <div className="pt-6 border-t border-[#19244E]/10">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="font-mono text-[11px] font-bold tracking-widest uppercase text-[#DB3E8C]">
-                          TOOLS & ARTIFACTS
-                        </span>
-                      </div>
-                      <p className="font-sans text-[15px] leading-relaxed text-[#2E3A5C] font-normal">
-                        {phase.tools.join(" · ")}
-                      </p>
-                    </div>
-                  </motion.div>
-                )
-              })}
-            </div>
+            <ProcessScrolly />
 
             {/* Centered Bottom CTA Link */}
             <div className="mt-14 sm:mt-16 lg:mt-20 text-center relative z-20">
               <a
-                href="#work"
+                href="#backoffice-case"
                 onClick={(e) => {
                   e.preventDefault()
-                  document.getElementById("work")?.scrollIntoView({ behavior: "smooth" })
+                  onOpenProject("backoffice")
                 }}
                 className="font-sans text-xs sm:text-sm font-semibold tracking-wider text-[#19244E]/70 hover:text-[#DB3E8C] transition-colors duration-200 cursor-pointer inline-flex items-center gap-2 group/cta"
               >
                 <span className="group-hover/cta:underline underline-offset-4 decoration-[#DB3E8C]/60">
-                  See this process in action across all projects
+                  Read the full Backoffice case
                 </span>
                 <ArrowRight size={15} className="group-hover/cta:translate-x-1 transition-transform duration-200 text-[#DB3E8C]" />
               </a>
@@ -4163,7 +4273,7 @@ function AppContent() {
 
 
   return (
-    <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: S }}>
+    <div className="min-h-screen overflow-x-clip" style={{ backgroundColor: S }}>
       <HeroSection
         onReadMore={handleOpenAbout}
         onOpenPdfPreview={() => setIsPdfModalOpen(true)}
@@ -4180,7 +4290,7 @@ function AppContent() {
       <ProjectArchiveSection />
       {/* Breadth in keywords (industries, expertise, tools), between the catalog and the process */}
       <HeroFactsStrip />
-      <WorkflowSection />
+      <WorkflowSection onOpenProject={handleOpenProject} />
       <ContactSection onOpenPdfPreview={() => setIsPdfModalOpen(true)} />
       <Footer />
       <FloatingDock activeSection={activeSection} />
